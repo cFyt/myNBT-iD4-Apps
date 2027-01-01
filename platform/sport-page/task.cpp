@@ -19,7 +19,30 @@ void Page::configurePresses() {
         const bmw::FocusHandler press = {&presses_[i], pressed};
         addHandler(screen_.firstPress() + i, press);
     }
+    if (screen_.optionState()) {
+        const bmw::FocusHandler opened = {this, optionFocus};
+        addHandler(screen_.optionState(), 1, opened);
+    }
     configurePopups();
+}
+
+void Page::tickOptions() {
+    bool values[max_ticks] = {};
+    unsigned first = 0, count = 0;
+    pthread_mutex_lock(&lock_);
+    first = screen_.firstTick();
+    count = screen_.ticks() < unsigned(max_ticks) ? screen_.ticks() : unsigned(max_ticks);
+    for (unsigned i = 0; i < count; ++i) values[i] = screen_.tick(i);
+    pthread_mutex_unlock(&lock_);
+    for (unsigned i = 0; i < count; ++i) updateModel(first + i, values[i]);
+}
+
+bool Page::optionFocus(void* object, const bmw::Parcel& parcel) {
+    Page& p = *static_cast<Page*>(object);
+    bool active = false;
+    if (!parcel.readBool(active)) return false;
+    if (active) p.tickOptions();
+    return true;
 }
 
 // iDrive ticks a pressed radio button by itself, so the page's own ticks are sent again
@@ -29,14 +52,17 @@ bool Page::pressed(void* object, const bmw::Parcel&) {
     // the moment of the press, not the one the lock comes free
     const uint64_t now = page_runtime::now_ms();
     pthread_mutex_lock(&p.lock_);
-    const bool live = now && p.shown_ && p.started_ && !p.closing_ && !p.failed_;
+    const bool option = p.screen_.optionState() != 0;
+    const bool live = now && !p.closing_ && !p.failed_ && (option || (p.shown_ && p.started_));
     if (live) p.screen_.press(press.index, now);
     p.checkTask();
     ++p.pressesSeen_;
     for (unsigned i = 0; i < max_ticks; ++i) p.ticks_[i] = 0;
+    const bool sync_ticks = live && option && !p.shown_;
     // a page that stopped sends nothing by itself any more
     const bool untick = p.failed_ && p.firstShown_ && !p.closing_;
     pthread_mutex_unlock(&p.lock_);
+    if (sync_ticks) p.tickOptions();
     for (unsigned i = 0; untick && i < p.screen_.ticks(); ++i) p.updateModel(p.screen_.firstTick() + i, false);
     return live;
 }

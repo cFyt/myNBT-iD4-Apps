@@ -125,10 +125,11 @@ template<class Value> bool show(bmw::PluginApp& page, unsigned model, const Valu
     return page.updateModel(model, value);
 }
 
-// an English phrase of the page; one without a translation may have Latin-1 signs, which iDrive takes as they are
+// translates known phrases; valid UTF-8 labels render via UTF-16 while raw Latin-1 stays intact
 inline bool show(bmw::PluginApp& page, unsigned model, const char* english) {
     char said[said_size];
-    return words().say(english, said, sizeof said) ? showSaid(page, model, said) : page.updateModel(model, english);
+    if (words().say(english, said, sizeof said)) return showSaid(page, model, said);
+    return valid(english) ? showSaid(page, model, english) : page.updateModel(model, english);
 }
 }
 #endif

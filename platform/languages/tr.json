@@ -462,6 +462,23 @@
     },
     "particulate-filter": {
       "Average": "Ort."
+    },
+    "car-picture": {
+      "Car View": "Araba Görünümü",
+      "PLAYING": "ÇALIYOR",
+      "PAUSED": "DURAKLATILDI",
+      "Display": "Görünüm",
+      "Dark Studio": "Koyu Stüdyo",
+      "Winter": "Kış Teması",
+      "Summer": "Yaz Teması",
+      "Show Media": "Medya Göster",
+      "Mon": "Pzt",
+      "Tue": "Sal",
+      "Wed": "Çar",
+      "Thu": "Per",
+      "Fri": "Cum",
+      "Sat": "Cmt",
+      "Sun": "Paz"
     }
   }
 }

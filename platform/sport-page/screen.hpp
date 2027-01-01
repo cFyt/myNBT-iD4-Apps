@@ -7,7 +7,7 @@
 #include <stdint.h>
 
 namespace sport_page {
-enum { max_images = 60, max_feeds = 8, max_texts = 40, max_ticks = 4, max_presses = 12, max_popups = 3 };
+enum { max_images = 60, max_feeds = 11, max_texts = 40, max_ticks = 4, max_presses = 12, max_popups = 3 };
 enum { max_parts = 4 };
 enum { text_size = 48, word_size = 16 };
 
@@ -57,9 +57,10 @@ public:
     virtual bool part(unsigned) const { return true; }
     // iDrive has taken all of the last select(); a focusEvent to send then, to put the knob on what a press brought up
     virtual unsigned drawn() { return 0; }
-    // the raActions of buttons the driver can press, from firstPress() on
+    // the raActions of buttons the driver can press, from firstPress() on; optionState() is an optional OPTION sub-page
     virtual unsigned firstPress() const { return 0; }
     virtual unsigned presses() const { return 0; }
+    virtual unsigned optionState() const { return 0; }
     virtual void press(unsigned, uint64_t) {}
     // popupEvents from firstPopup() on, then as many states of theirs; popup() is the one to show, counted from 1
     virtual unsigned firstPopup() const { return 0; }

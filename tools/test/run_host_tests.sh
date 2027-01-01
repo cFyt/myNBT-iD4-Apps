@@ -266,4 +266,9 @@ for kind in MHD FLAP; do
     run test_engine_control > operation.log 2>&1 || { cat operation.log; exit 1; }
     tail -1 operation.log
 done
+CAR="$ROOT/apps/car-picture"
+g++ -std=c++03 $F "$CAR/car/test_state_host.cpp" -o test_car_state
+run test_car_state
+g++ -std=c++11 $F -pthread "$CAR/page/test_page_host.cpp" -o test_car_page
+run test_car_page
 echo "all host tests passed"

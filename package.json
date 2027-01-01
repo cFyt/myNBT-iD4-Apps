@@ -116,7 +116,8 @@
       "docs/images/oil-pressure-bars.png",
       "docs/images/oil-pressure-classic.png",
       "docs/images/my-dash.png",
-      "docs/images/my-dash-*.png"
+      "docs/images/my-dash-*.png",
+      "docs/images/car-picture.png"
     ],
     "extraResources": [
       { "from": "build/payload", "to": "payload" },

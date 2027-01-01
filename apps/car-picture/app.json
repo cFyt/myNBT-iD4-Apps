@@ -1,0 +1,16 @@
+{
+  "name": "Car View",
+  "description": "Live Alpine White BMW F10 M-Sport view showing open doors, hood, trunk, sunroof, headlights, fog lamps and brake lights.",
+  "image": "docs/images/car-picture.png",
+  "order": 16,
+  "drawn": "panel",
+  "license": "GPL-3.0-only",
+  "installer": "installer/descriptor.js",
+  "authors": [
+    {
+      "name": "cFyt",
+      "github": "cFyt"
+    }
+  ],
+  "project": "https://github.com/cFyt/myNBT-iD4-Apps/tree/main/apps/car-picture"
+}

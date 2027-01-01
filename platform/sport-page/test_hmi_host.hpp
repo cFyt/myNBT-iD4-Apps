@@ -29,7 +29,7 @@ struct Property {
     unsigned interval_ms, gets;
     CdsDelegate handler;
 };
-static Property properties[12];
+static Property properties[16];
 static unsigned requests, speedRequests, subscriptions, expected = 5;
 
 template<class T> BasicString<T>::BasicString(const T* text) : characters_(const_cast<T*>(text)) {}
@@ -63,7 +63,7 @@ void PluginApp::cdsGetPropertyAsync(BasicString<char>& name, const CdsDelegate& 
     if (!strcmp(name.data(), "driving.speedActual")) ++speedRequests;
 }
 void PluginApp::cdsAddPropertyChangedEventHandler(BasicString<char>& name, unsigned ms, const CdsDelegate& delegate) {
-    assert(subscriptions < 12);
+    assert(subscriptions < 16);
     Property& prop = properties[subscriptions];
     snprintf(prop.name, sizeof prop.name, "%s", name.data());
     prop.handler = delegate;

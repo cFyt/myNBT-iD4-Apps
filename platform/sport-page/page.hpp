@@ -55,15 +55,12 @@ private:
         bool shown, covered, focused;
         uint64_t since;  // the last change of the first two
     };
-    static bool focus(void*, const bmw::Parcel&);
-    static bool popupFocus(void*, const bmw::Parcel&);
-    void configurePopups();
+    static bool focus(void*, const bmw::Parcel&), popupFocus(void*, const bmw::Parcel&);
+    void configurePopups(), syncPopup(), focusPopup();
     bool covers(bool focused);
-    void syncPopup();
-    void focusPopup();
-    static bool chooseUnits(void*, const bmw::Parcel&);
-    static bool pressed(void*, const bmw::Parcel&);
-    void configurePresses();
+    static bool chooseUnits(void*, const bmw::Parcel&), pressed(void*, const bmw::Parcel&);
+    static bool optionFocus(void*, const bmw::Parcel&);
+    void configurePresses(), tickOptions();
     bool runTask(uint64_t);
     bool endTask(uint64_t, const char* why, bool ran);
     void dropTask();
