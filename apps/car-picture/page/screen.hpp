@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// live car view driven by eleven CDS feeds, nbt-aacp media card/controls and OPTION Display menu
+// live car view driven by eleven CDS feeds, nbt-aacp toolbar controls / card and OPTION Display menu
 #ifndef APPS_CAR_PICTURE_PAGE_SCREEN_HPP
 #define APPS_CAR_PICTURE_PAGE_SCREEN_HPP
 #include "apps/car-picture/car/car.hpp"
@@ -18,7 +18,6 @@ public:
         first_text = 240, text_count = 4,
         first_tick = 230, tick_count = 4,
         first_press = 40, press_count = 7,
-        first_part = 400, part_count = 3,
         option_state_id = 853
     };
 
@@ -49,15 +48,12 @@ public:
     unsigned optionState() const { return option_state_id; }
     unsigned firstPress() const { return first_press; }
     unsigned presses() const { return press_count; }
-    unsigned firstPart() const { return first_part; }
-    unsigned parts() const { return part_count; }
-    bool part(unsigned i) const { return i < part_count && mediaShown(); }
 
     void press(unsigned i, uint64_t) {
         if (i < 3) {
             static const unsigned keys[3] = {car_picture::Media::key_prev, car_picture::Media::key_play_pause,
                                              car_picture::Media::key_next};
-            if (mediaShown()) car_picture::Media::sendKey(fifo_path_, keys[i]);
+            if (media_.active()) car_picture::Media::sendKey(fifo_path_, keys[i]);
             return;
         }
         if (i < 6) prefs_.theme = car_picture::Theme(i - 3);
@@ -66,19 +62,20 @@ public:
         prefs_.save(prefs_dir_, prefs_path_, prefs_tmp_);
     }
 
+    // calm quiet_ms prevents flooding NBT's CDS queue while ensuring an initial GET fires on page entry
     const Feed* feed(unsigned i) const {
         static const Feed specs[feed_count] = {
-            {"sensors.doors", 200, 1000, true},
-            {"sensors.lid", 300, 1500, true},
-            {"sensors.trunk", 300, 1500, true},
-            {"controls.sunroof", 300, 1500, true},
-            {"controls.headlights", 200, 1000, true},
-            {"controls.lights", 200, 1000, true},
-            {"driving.brakeContact", 100, 500, true},
-            {"controls.windowDriverFront", 200, 1000, true},
-            {"controls.windowDriverRear", 200, 1000, true},
-            {"driving.speedActual", 200, 1000, false},
-            {"sensors.temperatureExterior", 1000, 3000, false}
+            {"sensors.doors", 200, 6000, true},
+            {"sensors.lid", 300, 6000, true},
+            {"sensors.trunk", 300, 6000, true},
+            {"controls.sunroof", 300, 6000, true},
+            {"controls.headlights", 200, 6000, true},
+            {"controls.lights", 200, 6000, true},
+            {"driving.brakeContact", 100, 2000, true},
+            {"controls.windowDriverFront", 200, 6000, true},
+            {"controls.windowDriverRear", 200, 6000, true},
+            {"driving.speedActual", 200, 1500, false},
+            {"sensors.temperatureExterior", 1000, 10000, false}
         };
         return i < feed_count ? specs + i : 0;
     }
@@ -86,9 +83,8 @@ public:
     void enter() { state_ = car_picture::State(), media_.clear(), status_line_[0] = 0; }
 
     void expire(uint64_t now_ms) {
-        state_.expire(now_ms, prefs_.theme);
-        if (prefs_.show_media) media_.poll(cp_path_, aa_path_, state_path_, now_ms);
-        else media_.clear();
+        state_.expire(now_ms);
+        media_.poll(cp_path_, aa_path_, state_path_, now_ms);
         const time_t wall = clock_fn_ ? clock_fn_() : time(0);
         car_picture::formatStatusBar(wall, state_.exterior, units_.fahrenheit, status_line_, sizeof status_line_);
     }

@@ -171,27 +171,34 @@ def showroom_floors():
     ]
 
 
-# 0 dark/off, 1..4 winter gently falling snow over the car area, 5 summer warm golden-hour upper sheen
+# 0 dark/off, 1 static winter arctic frost ambiance (zero choppy redraw), 2 static summer golden sheen
 def theme_atmosphere():
     box = (0, 0, 680, 352)
     size = (box[2], box[3])
     rng = random.Random(42)
-    flakes = [(rng.uniform(22, 656), rng.uniform(10, 332), rng.uniform(1.0, 2.3), rng.randint(58, 175)) for _ in range(54)]
-    frames = [empty(size)]
-    for step in range(4):
-        layer = empty(size)
-        draw = ImageDraw.Draw(layer)
-        dy_shift = step * 16.0
-        dx_shift = math.sin(step * math.pi / 2.0) * 4.5
-        for fx, fy, radius, alpha in flakes:
-            x = (fx + dx_shift * (0.6 + radius * 0.25)) % (size[0] - 24) + 12
-            y = (fy + dy_shift * (0.7 + radius * 0.35)) % (size[1] - 24) + 12
-            # fade flakes gently near all four edges so there is never a hard frame seam
-            edge = min(x / 40.0, (size[0] - x) / 40.0, y / 28.0, (size[1] - y) / 42.0, 1.0)
-            a = int(alpha * max(0.0, edge))
-            if a > 4:
-                draw.ellipse([x - radius, y - radius, x + radius, y + radius], fill=(228, 244, 255, a))
-        frames.append(layer.filter(ImageFilter.GaussianBlur(0.5)))
+    frost_soft = empty(size)
+    df = ImageDraw.Draw(frost_soft)
+    for _ in range(38):
+        fx, fy = rng.uniform(24, 654), rng.uniform(14, 316)
+        fr, fa = rng.uniform(1.1, 2.4), rng.randint(36, 108)
+        edge = min(fx / 46.0, (size[0] - fx) / 46.0, fy / 30.0, (size[1] - fy) / 46.0, 1.0)
+        a = int(fa * max(0.0, edge))
+        if a > 4:
+            df.ellipse([fx - fr, fy - fr, fx + fr, fy + fr], fill=(214, 238, 255, a))
+    frost_crisp = empty(size)
+    dc = ImageDraw.Draw(frost_crisp)
+    for _ in range(18):
+        fx, fy = rng.uniform(32, 646), rng.uniform(18, 300)
+        fr, fa = rng.uniform(0.9, 1.6), rng.randint(72, 155)
+        edge = min(fx / 46.0, (size[0] - fx) / 46.0, fy / 30.0, (size[1] - fy) / 46.0, 1.0)
+        a = int(fa * max(0.0, edge))
+        if a > 4:
+            dc.ellipse([fx - fr, fy - fr, fx + fr, fy + fr], fill=(236, 248, 255, a))
+    winter = composite(size, [
+        dot_layer(size, box, (320, 34), 260, 86, (72, 138, 212), 0.16, 38),
+        frost_soft.filter(ImageFilter.GaussianBlur(1.3)),
+        frost_crisp.filter(ImageFilter.GaussianBlur(0.3)),
+    ])
 
     dust = empty(size)
     dd = ImageDraw.Draw(dust)
@@ -205,8 +212,7 @@ def theme_atmosphere():
         dot_layer(size, box, (135, 22), 130, 46, (255, 206, 124), 0.14, 22),
         dust.filter(ImageFilter.GaussianBlur(1.2)),
     ])
-    frames.append(summer)
-    return box, frames
+    return box, [empty(size), winter, summer]
 
 
 def corner_mark():

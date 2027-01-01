@@ -21,7 +21,7 @@ const library = (imports = ['app_export', 'core_export']) => Buffer.concat([elf(
 
 function imageArchive() {
   const images = {};
-  for (let id = 55000; id <= 55094; ++id) images[id + '.png'] = Buffer.from('89504e470d0a1a0a', 'hex');
+  for (let id = 55000; id <= 55089; ++id) images[id + '.png'] = Buffer.from('89504e470d0a1a0a', 'hex');
   return zip(images);
 }
 

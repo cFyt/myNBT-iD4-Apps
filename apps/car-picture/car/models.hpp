@@ -31,19 +31,20 @@ struct Models {
         rear_wheel_base = 55043,
         floor_base = 55053,
         atmosphere_base = 55056,
-        media_card_base = 55062,
-        media_eq_base = 55066,
-        media_head_base = 55077,
-        media_prev_base = 55086,
-        media_toggle_base = 55088,
-        media_next_base = 55093
+        media_card_base = 55059,
+        media_eq_base = 55063,
+        media_head_base = 55074,
+        media_prev_base = 55083,
+        media_toggle_base = 55085,
+        media_next_base = 55088
     };
 
     unsigned ids[image_count];
 
     void select(const State& s, const Media& media = Media(), const Prefs& prefs = Prefs()) {
         const unsigned wheel = s.wheelFrame();
-        const bool show = prefs.show_media && media.active();
+        const bool card_on = prefs.show_media && media.active();
+        const unsigned toolbar_on = unsigned(media.active());
         ids[0] = base_image;
         ids[1] = brake_base + unsigned(s.brake.on);
         ids[2] = pass_front_base + unsigned(s.doors.passenger);
@@ -63,14 +64,14 @@ struct Models {
         ids[15] = floor_light_base + unsigned(s.floorLightLit());
         ids[16] = front_wheel_base + wheel;
         ids[17] = rear_wheel_base + wheel;
-        ids[18] = media_card_base + media.cardFrame(prefs.theme, show);
-        ids[19] = media_eq_base + media.eqFrame(prefs.theme, show);
-        ids[20] = media_head_base + media.headerFrame(prefs.theme, show);
-        ids[21] = media_prev_base + unsigned(show);
-        ids[22] = media_toggle_base + media.toggleFrame(prefs.theme, show);
-        ids[23] = media_next_base + unsigned(show);
+        ids[18] = media_card_base + media.cardFrame(prefs.theme, card_on);
+        ids[19] = media_eq_base + media.eqFrame(prefs.theme, card_on);
+        ids[20] = media_head_base + media.headerFrame(prefs.theme, card_on);
+        ids[21] = media_prev_base + toolbar_on;
+        ids[22] = media_toggle_base + media.toggleFrame();
+        ids[23] = media_next_base + toolbar_on;
         ids[24] = floor_base + unsigned(prefs.theme);
-        ids[25] = atmosphere_base + s.atmosphereFrame(prefs.theme);
+        ids[25] = atmosphere_base + State::atmosphereFrame(prefs.theme);
     }
 
     void blank() { select(State(), Media(), Prefs()); }

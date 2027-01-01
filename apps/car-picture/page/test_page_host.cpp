@@ -83,7 +83,6 @@ static void aacpControls() {
     screen.setPrefsPaths(".", "options", "options.tmp");
     screen.deliver(10, "{\"temperatureExterior\":-2}", 1000);
     screen.expire(1000);
-    assert(screen.part(0) && screen.part(1) && screen.part(2));
     assert(!strcmp(screen.text(0), "Blinding Lights") && !strcmp(screen.text(1), "The Weeknd"));
     assert(!strcmp(screen.text(2), "5 / 25") && strstr(screen.text(3), "-2\xC2\xB0" "C"));
     assert(screen.media().playing && screen.media().eqFrame() == 2);
@@ -103,7 +102,7 @@ static void aacpControls() {
     screen.press(4, 1600);
     screen.press(6, 1700);
     screen.expire(1700);
-    assert(screen.tick(1) && !screen.tick(3) && !screen.part(0) && !screen.text(0)[0]);
+    assert(screen.tick(1) && !screen.tick(3) && !screen.text(0)[0]);
     CarPicture reloaded;
     reloaded.setPrefsPaths(".", "options", "options.tmp");
     assert(reloaded.prefs().theme == car_picture::theme_winter && !reloaded.prefs().show_media);

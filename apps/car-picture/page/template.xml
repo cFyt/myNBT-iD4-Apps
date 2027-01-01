@@ -5,23 +5,37 @@
     <entryButton id="1" action="2" model="3"/>
     <actions>
       <hmiAction id="2" target="10" targetModel="5"/>
+      <raAction id="21"/>
+      <raAction id="40"/>
+      <raAction id="41"/>
+      <raAction id="42"/>
     </actions>
     <models>
       <textIdModel id="3" textId="1" preinst="false"/>
       <textIdModel id="4" textId="2" preinst="false"/>
       <raIntModel id="5" value="10"/>
+      <imageIdModel id="30" imageId="56892" preinst="true"/>
+      <imageIdModel id="221" imageId="55083"/>
+      <imageIdModel id="222" imageId="55085"/>
+      <imageIdModel id="223" imageId="55088"/>
     </models>
     <events>
       <focusEvent id="20" target="10"/>
     </events>
     <hmiStates>
-      <hmiState id="10" textModel="4" text="Car View">
+      <toolbarHmiState id="10" textModel="4" text="Car View">
         <properties>
-          <property id="24" value="3"/>
+          <property id="24" value="13"/>
         </properties>
         <components>
         </components>
-      </hmiState>
+        <toolbarComponents>
+          <button action="40" id="101" imageModel="221"/>
+          <button action="41" id="102" imageModel="222"/>
+          <button action="42" id="103" imageModel="223"/>
+          <button action="21" id="104" imageModel="30"/>
+        </toolbarComponents>
+      </toolbarHmiState>
     </hmiStates>
   </pluginApp>
 </pluginApps>

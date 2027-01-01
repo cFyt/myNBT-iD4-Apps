@@ -1,16 +1,14 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# theme-matched rounded right-side AACP media card, static/animated equalizer, status header and playback buttons
+# theme-matched rounded right-side AACP media card, static/animated equalizer, header and left-toolbar icons
 from PIL import Image, ImageDraw
 
 from draw import BLUE, LIGHT, RED, font, label
 
 FINE = 4
-CARD_BOX = (736, 52, 272, 266)
-EQ_BOX = (754, 70, 46, 46)
-HEAD_BOX = (808, 70, 128, 46)
-PREV_BOX = (754, 250, 72, 46)
-TOGGLE_BOX = (836, 250, 72, 46)
-NEXT_BOX = (918, 250, 72, 46)
+CARD_BOX = (746, 92, 258, 190)
+EQ_BOX = (764, 110, 46, 46)
+HEAD_BOX = (818, 110, 128, 46)
+TOOLBAR_SIZE = (52, 52)
 
 # paused frame stays low and still; four playing frames pulse smoothly
 EQ_BARS = (
@@ -27,8 +25,8 @@ CARD_THEMES = (
     ((17, 25, 38, 196), (150, 215, 255, 58), (132, 208, 255, 68)),
     ((28, 22, 19, 196), (245, 178, 96, 56), (245, 174, 88, 66)),
 )
-COOL_ACCENT = ((129, 196, 255), "#81c4ff", (32, 44, 62, 228))
-WARM_ACCENT = ((245, 174, 88), "#f5ae58", (58, 43, 30, 232))
+COOL_ACCENT = ((129, 196, 255), "#81c4ff")
+WARM_ACCENT = ((245, 174, 88), "#f5ae58")
 
 
 def empty(size):
@@ -77,7 +75,7 @@ def draw_eq(bars, playing, accent_rgb):
 def media_equalizer():
     _, _, w, h = EQ_BOX
     frames = [empty((w, h))]
-    for accent_rgb, _, _ in (COOL_ACCENT, WARM_ACCENT):
+    for accent_rgb, _ in (COOL_ACCENT, WARM_ACCENT):
         for idx, bars in enumerate(EQ_BARS):
             frames.append(draw_eq(bars, idx > 0, accent_rgb))
     return EQ_BOX, frames
@@ -103,7 +101,7 @@ def draw_header(source_text, playing, accent_hex):
 def media_header():
     _, _, w, h = HEAD_BOX
     frames = [empty((w, h))]
-    for _, accent_hex, _ in (COOL_ACCENT, WARM_ACCENT):
+    for _, accent_hex in (COOL_ACCENT, WARM_ACCENT):
         frames.extend([
             draw_header("CARPLAY", True, accent_hex),
             draw_header("CARPLAY", False, accent_hex),
@@ -113,65 +111,40 @@ def media_header():
     return HEAD_BOX, frames
 
 
-def draw_button(box, kind, accent=COOL_ACCENT):
-    _, _, w, h = box
-    accent_rgb, _, center_fill = accent
-    canvas = Image.new("RGBA", (w * FINE, h * FINE), (0, 0, 0, 0))
+# 52x52 OEM BMW toolbar icons for Prev, Pause/Play and Next (no focus bar across the car)
+def toolbar_icon(kind, active):
+    w, h = TOOLBAR_SIZE
+    scale = 8
+    canvas = Image.new("RGBA", (w * scale, h * scale), (0, 0, 0, 0))
     draw = ImageDraw.Draw(canvas)
-    center = kind in ("pause", "play")
-    draw.rounded_rectangle(
-        [2, 2, w * FINE - 3, h * FINE - 3],
-        radius=13 * FINE,
-        fill=center_fill if center else (26, 33, 45, 218),
-        outline=(*accent_rgb, 125) if center else (255, 255, 255, 36),
-        width=FINE,
-    )
-    cx, cy = w * FINE // 2, h * FINE // 2
-    col = (246, 250, 255, 255) if center else (208, 218, 232, 235)
+    col = (242, 245, 249, 255) if active else (130, 140, 154, 128)
+    cx, cy = w * scale // 2, h * scale // 2
     if kind == "prev":
-        draw.rounded_rectangle([cx - 10 * FINE, cy - 7 * FINE, cx - 7 * FINE, cy + 7 * FINE], radius=FINE, fill=col)
-        draw.polygon([(cx - 6 * FINE, cy), (cx + 3 * FINE, cy - 7 * FINE), (cx + 3 * FINE, cy + 7 * FINE)], fill=col)
-        draw.polygon([(cx + 2 * FINE, cy), (cx + 11 * FINE, cy - 7 * FINE), (cx + 11 * FINE, cy + 7 * FINE)], fill=col)
+        draw.rounded_rectangle([cx - 12 * scale, cy - 9 * scale, cx - 8 * scale, cy + 9 * scale], radius=2 * scale, fill=col)
+        draw.polygon([(cx - 7 * scale, cy), (cx + 3 * scale, cy - 9 * scale), (cx + 3 * scale, cy + 9 * scale)], fill=col)
+        draw.polygon([(cx + 2 * scale, cy), (cx + 12 * scale, cy - 9 * scale), (cx + 12 * scale, cy + 9 * scale)], fill=col)
     elif kind == "pause":
-        draw.rounded_rectangle([cx - 7 * FINE, cy - 8 * FINE, cx - 2 * FINE, cy + 8 * FINE], radius=2 * FINE, fill=col)
-        draw.rounded_rectangle([cx + 2 * FINE, cy - 8 * FINE, cx + 7 * FINE, cy + 8 * FINE], radius=2 * FINE, fill=col)
+        draw.rounded_rectangle([cx - 9 * scale, cy - 10 * scale, cx - 2 * scale, cy + 10 * scale], radius=2 * scale, fill=col)
+        draw.rounded_rectangle([cx + 2 * scale, cy - 10 * scale, cx + 9 * scale, cy + 10 * scale], radius=2 * scale, fill=col)
     elif kind == "play":
-        draw.polygon([(cx - 6 * FINE, cy - 8 * FINE), (cx + 9 * FINE, cy), (cx - 6 * FINE, cy + 8 * FINE)], fill=col)
+        draw.polygon([(cx - 8 * scale, cy - 10 * scale), (cx + 11 * scale, cy), (cx - 8 * scale, cy + 10 * scale)], fill=col)
     else:
-        draw.polygon([(cx - 11 * FINE, cy - 7 * FINE), (cx - 2 * FINE, cy), (cx - 11 * FINE, cy + 7 * FINE)], fill=col)
-        draw.polygon([(cx - 3 * FINE, cy - 7 * FINE), (cx + 6 * FINE, cy), (cx - 3 * FINE, cy + 7 * FINE)], fill=col)
-        draw.rounded_rectangle([cx + 7 * FINE, cy - 7 * FINE, cx + 10 * FINE, cy + 7 * FINE], radius=FINE, fill=col)
-    return canvas.resize((w, h), Image.Resampling.LANCZOS)
+        draw.polygon([(cx - 12 * scale, cy - 9 * scale), (cx - 2 * scale, cy), (cx - 12 * scale, cy + 9 * scale)], fill=col)
+        draw.polygon([(cx - 3 * scale, cy - 9 * scale), (cx + 7 * scale, cy), (cx - 3 * scale, cy + 9 * scale)], fill=col)
+        draw.rounded_rectangle([cx + 8 * scale, cy - 9 * scale, cx + 12 * scale, cy + 9 * scale], radius=2 * scale, fill=col)
+    return canvas.resize(TOOLBAR_SIZE, Image.Resampling.BOX)
 
 
-def media_prev():
-    _, _, w, h = PREV_BOX
-    return PREV_BOX, [empty((w, h)), draw_button(PREV_BOX, "prev")]
-
-
-def media_toggle():
-    _, _, w, h = TOGGLE_BOX
-    return TOGGLE_BOX, [
-        empty((w, h)),
-        draw_button(TOGGLE_BOX, "pause", COOL_ACCENT),
-        draw_button(TOGGLE_BOX, "play", COOL_ACCENT),
-        draw_button(TOGGLE_BOX, "pause", WARM_ACCENT),
-        draw_button(TOGGLE_BOX, "play", WARM_ACCENT),
-    ]
-
-
-def media_next():
-    _, _, w, h = NEXT_BOX
-    return NEXT_BOX, [empty((w, h)), draw_button(NEXT_BOX, "next")]
+def toolbar_icons():
+    return (
+        (55083, [toolbar_icon("prev", False), toolbar_icon("prev", True)]),
+        (55085, [toolbar_icon("play", False), toolbar_icon("pause", True), toolbar_icon("play", True)]),
+        (55088, [toolbar_icon("next", False), toolbar_icon("next", True)]),
+    )
 
 
 MEDIA_CARD_LAYERS = (
-    (218, 55062, rounded_cards),
-    (219, 55066, media_equalizer),
-    (220, 55077, media_header),
-)
-MEDIA_BUTTON_LAYERS = (
-    (221, 55086, media_prev),
-    (222, 55088, media_toggle),
-    (223, 55093, media_next),
+    (218, 55059, rounded_cards),
+    (219, 55063, media_equalizer),
+    (220, 55074, media_header),
 )

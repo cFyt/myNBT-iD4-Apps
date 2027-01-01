@@ -53,20 +53,19 @@ static void checkExpiryAndLights() {
     s.lamps.stamp_ms = 2000;
     s.brake.set(true, 2000);
 
-    s.expire(3600);
-    assert(!s.brake.on && s.front_win.position == win_open && s.lamps.high_beam);
+    // stateful doors, windows and lights persist across ticks without auto-expiring back to closed
+    s.expire(12000);
+    assert(s.doors.passenger && s.front_win.position == win_open && s.lamps.high_beam && s.brake.on);
     Models m;
     m.select(s);
-    assert(m.ids[1] == Models::brake_base);
+    assert(m.ids[1] == Models::brake_base + 1);
     assert(m.ids[2] == Models::pass_front_base + 1);
     assert(m.ids[9] == Models::parking_base + 1);
     assert(m.ids[10] == Models::low_beam_base + 1);
     assert(m.ids[11] == Models::high_beam_base + 1);
     assert(m.ids[13] == Models::front_win_base + 2);
     assert(m.ids[15] == Models::floor_light_base + 1);
-
-    s.expire(7001);
-    assert(!s.anyData());
+    assert(s.anyData());
 }
 
 static void checkWheelAnimation() {
@@ -93,7 +92,7 @@ static void checkWheelAnimation() {
     assert(s.wheelFrame() == 5);
 
     // stopping or signal expiry returns to stationary rims
-    s.expire(3500);
+    s.expire(4500);
     assert(s.wheelFrame() == 0);
 }
 
@@ -122,20 +121,14 @@ static void checkAacpMedia() {
     summer.theme = theme_summer;
     m.select(State(), media, summer);
     assert(m.ids[18] == Models::media_card_base + 3 && m.ids[19] == Models::media_eq_base + 6);
-    assert(m.ids[20] == Models::media_head_base + 6 && m.ids[22] == Models::media_toggle_base + 4);
-    assert(m.ids[24] == Models::floor_base + 2 && m.ids[25] == Models::atmosphere_base + 5);
+    assert(m.ids[20] == Models::media_head_base + 6 && m.ids[22] == Models::media_toggle_base + 2);
+    assert(m.ids[24] == Models::floor_base + 2 && m.ids[25] == Models::atmosphere_base + 2);
 
-    // disabling media hides all media layers even when AACP is active
+    // disabling media hides the right-side card while toolbar media controls stay bound to AACP
     summer.show_media = false;
     m.select(State(), media, summer);
     assert(m.ids[18] == Models::media_card_base && m.ids[19] == Models::media_eq_base);
-
-    // winter theme animates falling snow frames
-    State winter_state;
-    winter_state.expire(1000, theme_winter);
-    assert(winter_state.atmosphereFrame(theme_winter) == 1);
-    winter_state.expire(1250, theme_winter);
-    assert(winter_state.atmosphereFrame(theme_winter) == 2);
+    assert(State::atmosphereFrame(theme_winter) == 1 && State::atmosphereFrame(theme_dark) == 0);
 }
 
 int main() {

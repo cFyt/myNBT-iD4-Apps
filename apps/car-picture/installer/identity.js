@@ -8,7 +8,7 @@ const styles = {
   basic: {
     marks: ['<imageIdModel id="200" imageId="55000"', '<image id="300" model="200">',
       '<imageIdModel id="224" imageId="55053"', '<hmiState id="853"'],
-    ranges: [[55000, 55094]],
+    ranges: [[55000, 55089]],
   },
 };
 const validateIdentity = sportIdentity(paths, { label: 'a Car View', etch: '235', page, menu: 'Car View', styles });

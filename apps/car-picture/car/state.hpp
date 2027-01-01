@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// body openings, side windows, exterior lights, speed and exterior temperature with monotonic expiry
+// body openings, side windows, exterior lights, speed and exterior temperature
 #ifndef APPS_CAR_PICTURE_CAR_STATE_HPP
 #define APPS_CAR_PICTURE_CAR_STATE_HPP
 #include "apps/car-picture/car/prefs.hpp"
@@ -66,7 +66,7 @@ struct Ambient {
 };
 
 struct State {
-    enum { body_expire_ms = 5000, brake_expire_ms = 1500, speed_expire_ms = 2000, ambient_expire_ms = 15000 };
+    enum { speed_expire_ms = 2500 };
     Doors doors;
     Flag hood, trunk, low_beam, brake;
     Roof sunroof;
@@ -74,31 +74,21 @@ struct State {
     Lamps lamps;
     Speed speed;
     Ambient exterior;
-    unsigned wheel_phase, snow_phase;
-    uint64_t wheel_tick_ms, snow_tick_ms;
+    unsigned wheel_phase;
+    uint64_t wheel_tick_ms;
 
     State()
         : doors(), hood(), trunk(), low_beam(), brake(), sunroof(), front_win(), rear_win(), lamps(), speed(),
-          exterior(), wheel_phase(0), snow_phase(0), wheel_tick_ms(0), snow_tick_ms(0) {}
+          exterior(), wheel_phase(0), wheel_tick_ms(0) {}
 
     static bool stale(uint64_t stamp_ms, uint64_t now_ms, uint64_t limit_ms) {
         return !stamp_ms || stamp_ms > now_ms || now_ms - stamp_ms > limit_ms;
     }
 
-    void expire(uint64_t now_ms, Theme theme = theme_dark) {
-        if (stale(doors.stamp_ms, now_ms, body_expire_ms)) doors = Doors();
-        if (stale(hood.stamp_ms, now_ms, body_expire_ms)) hood.clear();
-        if (stale(trunk.stamp_ms, now_ms, body_expire_ms)) trunk.clear();
-        if (stale(sunroof.stamp_ms, now_ms, body_expire_ms)) sunroof.clear();
-        if (stale(front_win.stamp_ms, now_ms, body_expire_ms)) front_win.clear();
-        if (stale(rear_win.stamp_ms, now_ms, body_expire_ms)) rear_win.clear();
-        if (stale(low_beam.stamp_ms, now_ms, body_expire_ms)) low_beam.clear();
-        if (stale(lamps.stamp_ms, now_ms, body_expire_ms)) lamps.clear();
-        if (stale(brake.stamp_ms, now_ms, brake_expire_ms)) brake.clear();
+    // event-driven body, window, light and ambient flags persist until a new CDS update; only rolling speed expires
+    void expire(uint64_t now_ms) {
         if (stale(speed.stamp_ms, now_ms, speed_expire_ms)) speed.clear();
-        if (stale(exterior.stamp_ms, now_ms, ambient_expire_ms)) exterior.clear();
         advanceWheels(now_ms);
-        advanceSnow(now_ms, theme);
     }
 
     void advanceWheels(uint64_t now_ms) {
@@ -106,12 +96,6 @@ struct State {
         const uint64_t step_ms = speed.kmh < 15 ? 280u : 130u;
         if (!wheel_tick_ms || now_ms < wheel_tick_ms) wheel_tick_ms = now_ms;
         else if (now_ms - wheel_tick_ms >= step_ms) wheel_phase = (wheel_phase + 1u) & 3u, wheel_tick_ms = now_ms;
-    }
-
-    void advanceSnow(uint64_t now_ms, Theme theme) {
-        if (theme != theme_winter) { snow_tick_ms = 0; return; }
-        if (!snow_tick_ms || now_ms < snow_tick_ms) snow_tick_ms = now_ms;
-        else if (now_ms - snow_tick_ms >= 220u) snow_phase = (snow_phase + 1u) & 3u, snow_tick_ms = now_ms;
     }
 
     bool anyData() const {
@@ -130,10 +114,9 @@ struct State {
         return (speed.kmh >= 45 ? 5u : 1u) + wheel_phase;
     }
 
-    // 0 off (dark studio), 1..4 winter falling snow, 5 summer golden sky sheen
-    unsigned atmosphereFrame(Theme theme) const {
-        if (theme == theme_winter) return 1u + snow_phase;
-        return theme == theme_summer ? 5u : 0u;
+    // 0 dark/off, 1 static winter frost ambiance, 2 static summer golden sheen
+    static unsigned atmosphereFrame(Theme theme) {
+        return theme == theme_winter ? 1u : theme == theme_summer ? 2u : 0u;
     }
 };
 }

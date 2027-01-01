@@ -41,12 +41,8 @@ struct Media {
         const unsigned base = palette + (source == media_carplay ? 1u : 3u);
         return playing ? base : base + 1u;
     }
-    // 0 hidden, 1..2 cool blue pause/play, 3..4 warm amber pause/play
-    unsigned toggleFrame(Theme theme = theme_dark, bool visible = true) const {
-        if (!visible || !active()) return 0;
-        const unsigned base = theme == theme_summer ? 3u : 1u;
-        return playing ? base : base + 1u;
-    }
+    // toolbar toggle icon: 0 dimmed inactive, 1 active pause, 2 active play
+    unsigned toggleFrame() const { return !active() ? 0u : playing ? 1u : 2u; }
 
     void clear() { source = media_none, playing = false, eq_tick_ms = 0, title[0] = artist[0] = queue[0] = 0; }
 
