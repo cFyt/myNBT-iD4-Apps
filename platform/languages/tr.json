@@ -452,7 +452,25 @@
     "FAILED": "HATA",
     "NOT SET UP": "AYARSIZ",
     "→ MAX": "→ MAX",
-    "STOP CAR": "DURUN"
+    "STOP CAR": "DURUN",
+    "Stopped": "Durduruldu",
+    "Starting": "Başlatılıyor",
+    "Connected": "Bağlandı",
+    "CarPlay active": "CarPlay aktif",
+    "Network": "Ağ",
+    "Start AirPlay": "AirPlay başlat",
+    "Stop AirPlay": "AirPlay durdur",
+    "Audio": "Ses",
+    "Video": "Video",
+    "Picture": "Görüntü",
+    "Manual": "Manuel",
+    "Full width": "Tam genişlik",
+    "Aspect": "Oranı koru",
+    "Restore audio": "Önceki sesi geri al",
+    "Reset defaults": "Varsayılana dön",
+    "Saved": "Kaydedildi",
+    "Save failed": "Kayıt başarısız",
+    "Defaults restored": "Varsayılana dönüldü"
   },
   "apps": {
     "g-force": {

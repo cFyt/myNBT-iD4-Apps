@@ -453,7 +453,25 @@
     "FAILED": "失敗",
     "NOT SET UP": "未設定",
     "→ MAX": "→ 最大",
-    "STOP CAR": "停車"
+    "STOP CAR": "停車",
+    "Stopped": "停止中",
+    "Starting": "起動中",
+    "Connected": "接続中",
+    "CarPlay active": "CarPlay使用中",
+    "Network": "ネットワーク",
+    "Start AirPlay": "AirPlay開始",
+    "Stop AirPlay": "AirPlay停止",
+    "Audio": "音声",
+    "Video": "映像",
+    "Picture": "画面比率",
+    "Manual": "手動",
+    "Full width": "全幅",
+    "Aspect": "比率維持",
+    "Restore audio": "音声を戻す",
+    "Reset defaults": "初期設定に戻す",
+    "Saved": "保存しました",
+    "Save failed": "保存失敗",
+    "Defaults restored": "初期化しました"
   },
   "apps": {
     "my-dash": {

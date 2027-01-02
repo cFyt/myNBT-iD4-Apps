@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- AirPlay Multimedia plugin and its native resources -->
+<plugin>
+  <name>AirPlay</name>
+  <type>App</type>
+  <file>{pluginDir}/libAirPlay.so</file>
+  <config>
+    <autoStart>yes</autoStart>
+    <dependencies>
+      <pluginAppConnector>
+        <type>Etch</type>
+        <id>236</id>
+        <asyncCallbacks>yes</asyncCallbacks>
+      </pluginAppConnector>
+    </dependencies>
+    <parameters>
+      <DescFile>{pluginDir}/AirPlay.xml</DescFile>
+      <TextDBFile>{pluginDir}/AirPlay_ALL_Texts.zip</TextDBFile>
+      <ImageDBFile>{pluginDir}/AirPlay_ALL_Images.zip</ImageDBFile>
+    </parameters>
+  </config>
+</plugin>

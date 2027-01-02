@@ -453,7 +453,25 @@
     "Map # is active.": "맵 #이 사용 중입니다.",
     "No MultiMap is flashed.": "MultiMap이 플래싱되지 않았습니다.",
     "Reading the active map...": "사용 중인 맵 읽는 중...",
-    "The map did not change.": "맵이 바뀌지 않았습니다."
+    "The map did not change.": "맵이 바뀌지 않았습니다.",
+    "Stopped": "중지됨",
+    "Starting": "시작 중",
+    "Connected": "연결됨",
+    "CarPlay active": "CarPlay 사용 중",
+    "Network": "네트워크",
+    "Start AirPlay": "AirPlay 시작",
+    "Stop AirPlay": "AirPlay 중지",
+    "Audio": "오디오",
+    "Video": "비디오",
+    "Picture": "화면 비율",
+    "Manual": "수동",
+    "Full width": "전체 너비",
+    "Aspect": "비율 유지",
+    "Restore audio": "오디오 복원",
+    "Reset defaults": "기본값 복원",
+    "Saved": "저장됨",
+    "Save failed": "저장 실패",
+    "Defaults restored": "기본값 복원됨"
   },
   "apps": {
     "g-force": {

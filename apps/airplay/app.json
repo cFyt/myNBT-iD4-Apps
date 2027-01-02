@@ -1,0 +1,15 @@
+{
+  "name": "AirPlay",
+  "description": "Standalone Apple AirPlay screen mirroring and audio receiver in Multimedia, with TP-Link USB Wi-Fi and automatic MOST audio routing.",
+  "image": "docs/images/airplay.png",
+  "order": 17,
+  "license": "GPL-3.0-only",
+  "installer": "installer/descriptor.js",
+  "authors": [
+    {
+      "name": "cFyt",
+      "github": "cFyt"
+    }
+  ],
+  "project": "https://github.com/cFyt/myNBT-iD4-Apps/tree/main/apps/airplay"
+}

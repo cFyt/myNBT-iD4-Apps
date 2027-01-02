@@ -453,7 +453,25 @@
     "FAILED": "失败",
     "NOT SET UP": "未设置",
     "→ MAX": "→ 最大",
-    "STOP CAR": "请停车"
+    "STOP CAR": "请停车",
+    "Stopped": "已停止",
+    "Starting": "正在启动",
+    "Connected": "已连接",
+    "CarPlay active": "CarPlay运行中",
+    "Network": "网络",
+    "Start AirPlay": "启动 AirPlay",
+    "Stop AirPlay": "停止 AirPlay",
+    "Audio": "音频",
+    "Video": "视频",
+    "Picture": "画面比例",
+    "Manual": "手动",
+    "Full width": "全宽",
+    "Aspect": "保持比例",
+    "Restore audio": "恢复音源",
+    "Reset defaults": "恢复默认",
+    "Saved": "已保存",
+    "Save failed": "保存失败",
+    "Defaults restored": "已恢复默认"
   },
   "apps": {
     "g-force": {

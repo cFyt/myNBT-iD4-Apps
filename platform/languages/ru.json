@@ -467,7 +467,25 @@
     "FAILED": "ОШИБКА",
     "NOT SET UP": "НЕ НАСТРОЕНО",
     "→ MAX": "→ MAX",
-    "STOP CAR": "СТОП"
+    "STOP CAR": "СТОП",
+    "Stopped": "Остановлено",
+    "Starting": "Запуск",
+    "Connected": "Подключено",
+    "CarPlay active": "CarPlay активен",
+    "Network": "Сеть",
+    "Start AirPlay": "Запустить AirPlay",
+    "Stop AirPlay": "Остановить AirPlay",
+    "Audio": "Звук",
+    "Video": "Видео",
+    "Picture": "Экран",
+    "Manual": "Вручную",
+    "Full width": "Во всю ширину",
+    "Aspect": "Пропорции",
+    "Restore audio": "Вернуть звук",
+    "Reset defaults": "Сброс настроек",
+    "Saved": "Сохранено",
+    "Save failed": "Ошибка записи",
+    "Defaults restored": "Сброшено"
   },
   "apps": {
     "my-dash": {

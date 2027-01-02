@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// startup status and logs for the AirPlay app in Apps Manager
+const { saveLogs } = require('#nbt/page-logs');
+const { FLAGS, LIBRARY, MANIFEST, managedPath } = require('./paths');
+
+async function status(nbt, log = console.log) {
+  const present = await nbt.directoryExists();
+  const manifest = present && await nbt.exists(managedPath(MANIFEST), '-f');
+  const installed = manifest || (present && await nbt.exists(managedPath(LIBRARY), '-f'));
+  const flags = {};
+  for (const name of FLAGS) {
+    flags[name] = present && await nbt.exists(managedPath(name));
+    log(name + ' = ' + (flags[name] ? 'present' : 'absent'));
+  }
+  if (!manifest) flags.armed = false;
+  const language = installed ? await nbt.readLanguage() : null;
+  return { installed, flags, proven: installed && flags.armed && flags.proven && !flags.disabled,
+    ...(language && { language }) };
+}
+
+module.exports = { status, saveLogs };

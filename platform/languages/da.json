@@ -452,7 +452,25 @@
     "Map # is active.": "Map # er aktivt.",
     "No MultiMap is flashed.": "Intet MultiMap er flashet.",
     "Reading the active map...": "Læser det aktive map...",
-    "The map did not change.": "Map blev ikke ændret."
+    "The map did not change.": "Map blev ikke ændret.",
+    "Stopped": "Stoppet",
+    "Starting": "Starter",
+    "Connected": "Tilsluttet",
+    "CarPlay active": "CarPlay aktiv",
+    "Network": "Netværk",
+    "Start AirPlay": "Start AirPlay",
+    "Stop AirPlay": "Stop AirPlay",
+    "Audio": "Lyd",
+    "Video": "Video",
+    "Picture": "Billede",
+    "Manual": "Manuel",
+    "Full width": "Fuld bredde",
+    "Aspect": "Format",
+    "Restore audio": "Gendan lyd",
+    "Reset defaults": "Nulstil",
+    "Saved": "Gemt",
+    "Save failed": "Kunne ikke gemme",
+    "Defaults restored": "Nulstillet"
   },
   "apps": {
     "my-dash": {

@@ -452,7 +452,25 @@
     "FAILED": "FEHLER",
     "NOT SET UP": "NICHT AKTIV",
     "→ MAX": "→ MAX",
-    "STOP CAR": "ANHALTEN"
+    "STOP CAR": "ANHALTEN",
+    "Stopped": "Gestoppt",
+    "Starting": "Startet",
+    "Connected": "Verbunden",
+    "CarPlay active": "CarPlay aktiv",
+    "Network": "Netzwerk",
+    "Start AirPlay": "AirPlay starten",
+    "Stop AirPlay": "AirPlay stoppen",
+    "Audio": "Ton",
+    "Video": "Video",
+    "Picture": "Bild",
+    "Manual": "Manuell",
+    "Full width": "Vollbreite",
+    "Aspect": "Seitenverhältnis",
+    "Restore audio": "Quelle wiederherstellen",
+    "Reset defaults": "Zurücksetzen",
+    "Saved": "Gespeichert",
+    "Save failed": "Speichern fehlgeschlagen",
+    "Defaults restored": "Zurückgesetzt"
   },
   "apps": {
     "my-dash": {

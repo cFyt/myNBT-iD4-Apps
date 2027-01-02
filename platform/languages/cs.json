@@ -452,7 +452,25 @@
     "FAILED": "CHYBA",
     "NOT SET UP": "NENASTAVENO",
     "→ MAX": "→ MAX",
-    "STOP CAR": "ZASTAVTE"
+    "STOP CAR": "ZASTAVTE",
+    "Stopped": "Zastaveno",
+    "Starting": "Spouštění",
+    "Connected": "Připojeno",
+    "CarPlay active": "CarPlay aktivní",
+    "Network": "Síť",
+    "Start AirPlay": "Spustit AirPlay",
+    "Stop AirPlay": "Zastavit AirPlay",
+    "Audio": "Zvuk",
+    "Video": "Video",
+    "Picture": "Obraz",
+    "Manual": "Ručně",
+    "Full width": "Celá šířka",
+    "Aspect": "Poměr stran",
+    "Restore audio": "Obnovit zvuk",
+    "Reset defaults": "Obnovit výchozí",
+    "Saved": "Uloženo",
+    "Save failed": "Chyba uložení",
+    "Defaults restored": "Výchozí obnoveno"
   },
   "apps": {
     "engine-temperatures": {
